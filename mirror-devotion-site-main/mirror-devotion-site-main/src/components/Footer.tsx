@@ -1,0 +1,99 @@
+import { Facebook, Youtube, ArrowUp, Heart } from "lucide-react";
+import { Link } from "react-router-dom";
+
+const Footer = () => {
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  return (
+    <footer className="bg-footer text-footer-foreground">
+      {/* Top decorative bar */}
+      <div className="h-1 gradient-primary" />
+
+      <div className="max-w-7xl mx-auto px-4 lg:px-6 py-12">
+        <div className="grid md:grid-cols-3 gap-10">
+          {/* Brand */}
+          <div>
+            <div className="flex items-center gap-3 mb-4">
+              <img src="/images/logo.png" alt="Logo" className="h-10 w-10 rounded-full" />
+              <span className="font-devanagari font-bold text-lg text-footer-foreground">
+                महाराष्ट्र सहजयोग
+              </span>
+            </div>
+            <p className="text-sm text-footer-foreground/70 leading-relaxed">
+              सहज योगाच्या प्रणेत्या श्रीमाताजी निर्मला देवी यांनी स्थापन केलेला ध्यान मार्ग.
+            </p>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="font-semibold text-footer-foreground mb-4 text-sm uppercase tracking-wider">
+              Quick Links
+            </h4>
+            <div className="space-y-2">
+              {[
+                { label: "मुख्यपृष्ठ", href: "/" },
+                { label: "संपर्क", href: "/contact" },
+                { label: "Download", href: "/download" },
+                { label: "माहिती पत्रक", href: "/newsletter" },
+              ].map((link) => (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className="block text-sm text-footer-foreground/70 hover:text-primary transition-colors font-devanagari"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Social */}
+          <div>
+            <h4 className="font-semibold text-footer-foreground mb-4 text-sm uppercase tracking-wider">
+              Follow Us
+            </h4>
+            <div className="flex items-center gap-3">
+              <a
+                href="https://www.facebook.com/maharashtrasahajayoga"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center w-10 h-10 rounded-full bg-footer-foreground/10 hover:bg-primary/20 hover:text-primary transition-all"
+              >
+                <Facebook className="h-4 w-4" />
+              </a>
+              <a
+                href="https://www.youtube.com/@MaharashtraSahajayoga"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center w-10 h-10 rounded-full bg-footer-foreground/10 hover:bg-primary/20 hover:text-primary transition-all"
+              >
+                <Youtube className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="mt-10 pt-6 border-t border-footer-foreground/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-xs text-footer-foreground/50">
+            Copyright © 2026 महाराष्ट्र सहजयोग. All rights reserved.
+          </p>
+          <p className="text-xs text-footer-foreground/50 flex items-center gap-1">
+            Made with <Heart className="h-3 w-3 text-primary" /> for Sahaja Yoga
+          </p>
+        </div>
+      </div>
+
+      {/* Scroll to top */}
+      <button
+        onClick={scrollToTop}
+        className="fixed bottom-6 right-6 gradient-primary text-primary-foreground p-3 rounded-full shadow-xl hover:scale-110 transition-transform z-40 glow-shadow"
+        aria-label="Scroll to top"
+      >
+        <ArrowUp className="h-5 w-5" />
+      </button>
+    </footer>
+  );
+};
+
+export default Footer;
