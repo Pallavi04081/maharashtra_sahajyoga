@@ -18,40 +18,53 @@ interface Section {
 
 const coreSections: Section[] = [
   {
-    title: "महाराष्ट्र राज्य सहजयोग समिती 2022 – 25",
+    title: "महाराष्ट्र राज्य सहजयोग समिती 2022–25",
     subtitle: "राज्य स्तरावरील कार्यकारिणी",
     columns: 2,
     members: [
       {
         role: "राज्य समन्वयक",
-        name: "श्री महेश एम. धांडेकर",
+        name: "श्री महेश धांडेकर",
         phone: "9372822437",
         location: "नागपूर",
         highlight: true,
       },
       {
-        role: "महाराष्ट्र विवाह समन्वयक",
-        name: "श्री प्रशांत कळसकर",
+        role:
+          "सह राज्य समन्वयक (पश्चिम महाराष्ट्र व कोकण) आणि सहज विवाह व संस्थात्मक, शिक्षण क्षेत्र प्रचार समिती समन्वयक",
+        name: "विलास वसंतराव दलाल",
+        phone: "9766500782",
+        location: "अमरावती",
+      },
+      {
+        role: "सहज विवाह",
+        name: "श्री प्रशांत कोळपकर",
         phone: "9922443192",
         location: "नाशिक",
       },
       {
-        role: "राज्य समन्वयक (पश्चिम महाराष्ट्र व कोकण) व सह-विवाह समन्वयक",
-        name: "श्री तिलकराज ससाणे",
-        phone: "9768500782",
-        location: "अमरावती",
-      },
-      {
-        role: "कोषाध्यक्ष",
-        name: "श्री विनोद रोहेत्या",
+        role: "खजिनदार",
+        name: "श्री विनोद चौरिसया",
         phone: "9403213965",
         location: "नागपूर",
       },
       {
-        role: "युवा समन्वयक",
-        name: "श्री संदीप गणोतकर",
+        role: "सह खजिनदार",
+        name: "श्री नंदकिशोर गणोरकर",
         phone: "9822221885",
         location: "नागपूर",
+      },
+      {
+        role: "युवाशक्ती समन्वयक",
+        name: "डॉ. मेजर वैभव चंदनखेडे",
+        phone: "7350762001",
+        location: "नागपूर",
+      },
+      {
+        role: "सांस्कृतिक विभाग समन्वयक",
+        name: "श्री चंद्रशेखर कुडमेथे",
+        phone: "9860470639",
+        location: "यवतमाळ",
       },
     ],
   },
@@ -59,33 +72,21 @@ const coreSections: Section[] = [
 
 const functionalSections: Section[] = [
   {
-    title: "विभागीय जबाबदाऱ्या",
-    subtitle: "युवा, सांस्कृतिक व कृषी विभाग",
+    title: "सहज कृषी प्रचार प्रसार समन्वयक",
+    subtitle: "उत्तर महाराष्ट्र, पश्चिम महाराष्ट्र व कोकण · मराठवाडा व विदर्भ",
     columns: 2,
     members: [
       {
-        role: "युवा कार्य समन्वयक",
-        name: "डॉ. अँजेला देशपांडे",
-        phone: "7350722001",
-        location: "नागपूर",
+        role: "उत्तर महाराष्ट्र, पश्चिम महाराष्ट्र व कोकण",
+        name: "श्री नामदेव रहाणे",
+        phone: "9552273001",
+        location: "अहिल्या नगर",
       },
       {
-        role: "सांस्कृतिक विकास समन्वयक",
-        name: "श्री चंद्रेश कशुलकर",
-        phone: "9880470639",
-        location: "नाशिक",
-      },
-      {
-        role: "कृषि व ग्रामीण विकास समन्वयक (उत्तर महाराष्ट्र, पश्चिम महाराष्ट्र व कोकण)",
-        name: "श्री नाथराव खटणे",
+        role: "मराठवाडा व विदर्भ",
+        name: "श्री पंजाबराव बिहाड",
         phone: "9552273001",
         location: "अकोला",
-      },
-      {
-        role: "कृषि व ग्रामीण विकास समन्वयक (मराठवाडा व विदर्भ)",
-        name: "श्री पंढरिनाथ विधाते",
-        phone: "9552273001",
-        location: "अमरावती",
       },
     ],
   },
@@ -94,37 +95,38 @@ const functionalSections: Section[] = [
 const regionalSections: Section[] = [
   {
     title: "विभागीय समन्वयक (विदर्भ)",
-    columns: 4,
+    columns: 3,
     members: [
       {
-        name: "श्री किशोर पाटील",
-        phone: "9420088737",
-        location: "भंडारा, नागपूर",
+        name: "श्री विलास वसंतराव दलाल",
+        phone: "9420188737",
+        location: "वर्धा, अमरावती",
       },
       {
-        name: "डॉ. गजानन भालेराव",
-        phone: "8459502428",
-        location: "अकोट, अकोला",
+        name: "डॉ. गजानन प्रतापराव देशमुख",
+        phone: "8459512428",
+        location: "अकोला, बुलढाणा, यवतमाळ, वाशीम",
       },
       {
-        name: "श्री गजानन तुकARAM काळे",
+        name: "श्री गजानन तुकाराम कासावार",
         phone: "9372822437",
-        location: "यवतमाळ / नागपूर",
+        location: "वणी (यवतमाळ)",
       },
       {
-        name: "श्री सतीश भोंडवे",
+        role: "महाराष्ट्र राज्य समन्वयक",
+        name: "श्री महेश धांडेकर",
+        phone: "9372822437",
+        location: "भंडारा, गोंदिया, नागपूर",
+      },
+      {
+        name: "श्री संतोष अकुलवार",
+        phone: "9403314169",
+        location: "चंद्रपूर",
+      },
+      {
+        name: "श्री यशवंत भेंडारे",
         phone: "8378082854",
-        location: "चंद्रपूर",
-      },
-      {
-        name: "श्री नवीन अग्रवाल",
-        phone: "9322802635",
-        location: "नागपूर",
-      },
-      {
-        name: "श्री संदीप अनुक्रिये",
-        phone: "9403313169",
-        location: "चंद्रपूर",
+        location: "गडचिरोली",
       },
     ],
   },
@@ -133,34 +135,44 @@ const regionalSections: Section[] = [
     columns: 3,
     members: [
       {
-        name: "श्री देवीदास वाघुले",
+        name: "श्री देवीदास बागुल",
         phone: "9421508235",
         location: "नाशिक",
       },
       {
-        name: "श्री अभिनंदन सोनावणे",
-        phone: "9763302684",
+        name: "श्री अविनाश सोपान सावळे",
+        phone: "9763630264",
         location: "जळगाव",
       },
       {
-        name: "डॉ. ज्योती कर्डेकर",
+        name: "श्री तुषार बनकटराव साळवे",
+        phone: "8275586537",
+        location: "नंदुरबार, धुळे",
+      },
+      {
+        name: "श्री दीपक यशवंत कळसे",
+        phone: "9823709612",
+        location: "अहिल्या नगर (अहमदनगर)",
+      },
+      {
+        name: "डॉ. ज्योती सूर्यवंशी",
         phone: "9960202152",
-        location: "औरंगाबाद",
+        location: "बीड",
       },
       {
-        name: "श्री प्रकाश पांडुरंग मिटे",
-        phone: "9422963595",
-        location: "लातूर, उस्मानाबाद व बीड",
+        name: "श्री प्रकाश पांडुरंग शिंदे",
+        phone: "9422963585",
+        location: "जालना, परभणी, छ. संभाजीनगर",
       },
       {
-        name: "श्री गोविंद बथरे",
+        name: "श्री गोविंद सुधाकरराव बोकण",
         phone: "8484000721",
-        location: "जळगाव, नंदुरबार, धुळे",
+        location: "हिंगोली, नांदेड",
       },
       {
-        name: "श्री अनिल माणिकराव शिंदे",
-        phone: "8788663323",
-        location: "यवतमाळ, गोंदिया",
+        name: "मनिषा माधवराव झिले",
+        phone: "8788658323",
+        location: "उस्मानाबाद, लातूर",
       },
     ],
   },
@@ -169,38 +181,43 @@ const regionalSections: Section[] = [
     columns: 3,
     members: [
       {
-        name: "वरिष् ठा श्रीमा शिंदे",
-        phone: "9423223698",
-        location: "पुणे, सातारा, कोल्हापूर",
+        name: "रविकिरण श्रीरंग शिंदे",
+        phone: "9423263698",
+        location: "पुणे, सातारा, सोलापूर",
       },
       {
-        name: "श्री अजित रणवरे",
-        phone: "9422118836",
-        location: "नाशिक, जळगाव, नंदुरबार, धुळे",
+        name: "श्री रवींद्र बलगुंदे",
+        phone: "9421219836",
+        location: "कोल्हापूर, सांगली, सिंधुदुर्ग",
       },
       {
-        name: "श्री भवरलाल जोशी",
-        phone: "9322802065",
-        location: "ठाणे, रायगड, रत्नागिरी",
+        name: "श्री धर्मा रामा जोशी",
+        phone: "9322082065",
+        location: "रायगड, रत्नागिरी",
       },
     ],
   },
   {
-    title: "महिला कार्यकारी समिती",
-    columns: 3,
+    title: "महिला शक्ती विकास समिती",
+    columns: 2,
     members: [
       {
-        name: "डॉ. आरती तळवलकर",
-        phone: "9860485720",
+        name: "सौ. आरती तडस",
+        phone: "9960485720",
         location: "नागपूर, विदर्भ",
       },
       {
-        name: "सो. वर्तिका बिहारे",
-        phone: "8275941329",
+        name: "सौ. जयश्री भामरे",
+        phone: "9423970993",
         location: "नाशिक, उत्तर महाराष्ट्र",
       },
       {
-        name: "सो. सोनाली पावले",
+        name: "सौ. वर्षा खिस्ते",
+        phone: "8275941329",
+        location: "मराठवाडा",
+      },
+      {
+        name: "सौ. सोनाली पातोळे",
         phone: "8080482449",
         location: "पश्चिम महाराष्ट्र व कोकण, पुणे",
       },
@@ -210,11 +227,10 @@ const regionalSections: Section[] = [
 
 const MemberCard = ({ member }: { member: Member }) => (
   <div
-    className={`rounded-2xl border shadow-sm p-4 md:p-5 flex flex-col gap-1.5 items-center text-center card-hover ${
-      member.highlight
-        ? "bg-gradient-to-br from-primary/10 via-card to-background border-primary/60"
-        : "bg-card border-border"
-    }`}
+    className={`rounded-2xl border shadow-sm p-4 md:p-5 flex flex-col gap-1.5 items-center text-center card-hover ${member.highlight
+      ? "bg-gradient-to-br from-primary/10 via-card to-background border-primary/60"
+      : "bg-card border-border"
+      }`}
   >
     {member.role && (
       <p className="font-devanagari mb-1 text-sm md:text-base font-semibold text-primary">
@@ -231,9 +247,9 @@ const MemberCard = ({ member }: { member: Member }) => (
       </p>
     )}
     {member.location && (
-      <p className="flex items-center justify-center gap-1 text-[11px] md:text-xs text-muted-foreground">
-        <MapPin className="h-3 w-3" />
-        <span className="font-devanagari">{member.location}</span>
+      <p className="flex items-center justify-center gap-1.5 text-sm md:text-base font-medium text-primary font-devanagari">
+        <MapPin className="h-4 w-4 shrink-0" />
+        <span>{member.location}</span>
       </p>
     )}
   </div>
@@ -299,7 +315,7 @@ const StateSamitiPage = () => {
               <div className="rounded-2xl bg-gradient-to-br from-amber-50 via-primary/5 to-background border border-primary/20 p-2 md:p-3 max-w-xs overflow-hidden shadow-md">
                 <div className="relative rounded-2xl overflow-hidden">
                   <img
-                    src="/images/shri-mataji.png"
+                    src="/images/shree%20mataji%20image.jpeg"
                     alt="H.H. Shri Mataji Nirmala Devi"
                     className="w-full h-full object-cover"
                   />

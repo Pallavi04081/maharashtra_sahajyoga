@@ -20,23 +20,9 @@ const HeroSlider = () => {
               <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold font-devanagari text-card mb-3 leading-tight">
                 महाराष्ट्र राज्य सहजयोग
               </h1>
-              <p className="text-sm md:text-base text-card/80 mb-6 leading-relaxed">
+              <p className="text-sm md:text-base text-card/80 leading-relaxed">
                 श्री माताजी निर्मला देवी यांनी स्थापन केलेला सहज योग ध्यान मार्ग
               </p>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href="#about"
-                  className="inline-flex items-center px-6 py-3 gradient-primary text-primary-foreground rounded-lg text-sm font-semibold hover:shadow-xl hover:scale-[1.02] transition-all duration-200"
-                >
-                  अधिक जाणून घ्या
-                </a>
-                <a
-                  href="#events"
-                  className="inline-flex items-center px-6 py-3 bg-card/20 backdrop-blur-sm text-card border border-card/30 rounded-lg text-sm font-semibold hover:bg-card/30 transition-all duration-200"
-                >
-                  आगामी कार्यक्रम
-                </a>
-              </div>
             </div>
           </div>
         </div>

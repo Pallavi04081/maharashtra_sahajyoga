@@ -1,16 +1,14 @@
 import Layout from "@/components/Layout";
 import HeroSlider from "@/components/HeroSlider";
 import AboutSection from "@/components/AboutSection";
-import EventsSection from "@/components/EventsSection";
-import ExamWorkshopBanner from "@/components/ExamWorkshopBanner";
 import CenterFinderSection from "@/components/CenterFinderSection";
+import MaharashtraOverviewSection from "@/components/MaharashtraOverviewSection";
 
 const Index = () => (
   <Layout>
     <HeroSlider />
     <AboutSection />
-    <EventsSection />
-    <ExamWorkshopBanner />
+    <MaharashtraOverviewSection />
     <CenterFinderSection />
   </Layout>
 );

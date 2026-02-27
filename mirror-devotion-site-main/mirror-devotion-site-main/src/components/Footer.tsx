@@ -14,7 +14,11 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <img src="/images/logo.png" alt="Logo" className="h-10 w-10 rounded-full" />
+              <img
+                src="/images/sahajyoga_meditation_logo.jpg"
+                alt="Sahajayoga Meditation Logo"
+                className="h-10 w-10 rounded-full bg-footer-foreground/5 object-contain"
+              />
               <span className="font-devanagari font-bold text-lg text-footer-foreground">
                 महाराष्ट्र सहजयोग
               </span>

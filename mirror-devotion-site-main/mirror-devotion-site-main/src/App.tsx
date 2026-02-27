@@ -11,6 +11,10 @@ import StateSamitiPage from "./pages/StateSamitiPage";
 import DiwaliPujaPage from "./pages/DiwaliPujaPage";
 import MaharashtraSahajDarshanPage from "./pages/MaharashtraSahajDarshanPage";
 import DownloadPage from "./pages/DownloadPage";
+import AgamiKaryakramPage from "./pages/AgamiKaryakramPage";
+import NsysMaharashtraPage from "./pages/NsysMaharashtraPage";
+import MahitiPatrakPage from "./pages/MahitiPatrakPage";
+import ChaitanyarathPage from "./pages/ChaitanyarathPage";
 
 const queryClient = new QueryClient();
 
@@ -24,10 +28,12 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/diwali-puja" element={<DiwaliPujaPage />} />
-          <Route path="/chaitanyarath" element={<GenericPage />} />
+          <Route path="/agami-karyakram" element={<AgamiKaryakramPage />} />
+          <Route path="/nsys-maharashtra" element={<NsysMaharashtraPage />} />
+          <Route path="/chaitanyarath" element={<ChaitanyarathPage />} />
           <Route path="/maharashtra-sahaj-darshan" element={<MaharashtraSahajDarshanPage />} />
           <Route path="/download" element={<DownloadPage />} />
-          <Route path="/newsletter" element={<GenericPage />} />
+          <Route path="/newsletter" element={<MahitiPatrakPage />} />
           <Route path="/donations" element={<GenericPage />} />
           <Route path="/samiti/state" element={<StateSamitiPage />} />
           <Route path="/samiti/division" element={<GenericPage />} />

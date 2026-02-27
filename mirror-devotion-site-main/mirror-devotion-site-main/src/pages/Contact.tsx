@@ -18,7 +18,7 @@ const Contact = () => {
       {/* Hero image */}
       <div className="relative w-full h-[300px] md:h-[400px] overflow-hidden">
         <img
-          src="https://maharashtrasahajayoga.org/wp-content/uploads/2022/03/Pratishthan-1-1536x690.jpg"
+          src="/images/pratishthanpune.jpg"
           alt="Pratishthan Sahajayoga Pune"
           className="w-full h-full object-cover"
         />
