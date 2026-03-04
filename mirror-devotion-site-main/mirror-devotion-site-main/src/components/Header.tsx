@@ -6,6 +6,7 @@ const navItems = [
   { label: "दिवाळी पूजा", href: "/diwali-puja" },
   { label: "आगामी कार्यक्रम", href: "/agami-karyakram" },
   { label: "NSYS Maharashtra", href: "/nsys-maharashtra" },
+  { label: "Maharashtra Sahajyoga", href: "/maharashtra-sahajyoga" },
   {
     label: "समिती",
     href: "#",
@@ -40,13 +41,12 @@ const Header = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
-        scrolled
-          ? "bg-card/95 backdrop-blur-md border-border/80 shadow-md"
-          : "bg-card/98 border-border/60"
-      }`}
+      className={`sticky top-0 z-50 border-b transition-all duration-300 ${scrolled
+        ? "bg-card/95 backdrop-blur-md border-border/80 shadow-md"
+        : "bg-card/98 border-border/60"
+        }`}
     >
-      <div className="max-w-7xl mx-auto px-2 lg:px-4 flex items-center justify-between h-[64px]">
+      <div className="mx-auto px-2 lg:px-4 flex items-center justify-between h-[64px]">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 shrink-0 group">
           <div className="h-11 w-11 rounded-2xl overflow-hidden border border-primary/20 bg-white group-hover:border-primary/50 transition-colors shadow-sm">
@@ -121,11 +121,10 @@ const Header = () => {
               <Link
                 key={item.label}
                 to={item.href}
-                className={`px-3 py-1.5 text-[13px] font-medium transition-all font-devanagari rounded-full whitespace-nowrap ${
-                  isActive
-                    ? "text-primary bg-primary/10 shadow-sm"
-                    : "text-foreground/80 hover:text-primary hover:bg-primary/5"
-                }`}
+                className={`px-3 py-1.5 text-[13px] font-medium transition-all font-devanagari rounded-full whitespace-nowrap ${isActive
+                  ? "text-primary bg-primary/10 shadow-sm"
+                  : "text-foreground/80 hover:text-primary hover:bg-primary/5"
+                  }`}
               >
                 {item.label}
               </Link>
@@ -186,11 +185,10 @@ const Header = () => {
                 <Link
                   key={item.label}
                   to={item.href}
-                  className={`block px-3 py-2.5 text-sm font-medium rounded-md font-devanagari transition-colors ${
-                    location.pathname === item.href
-                      ? "text-primary bg-primary/10"
-                      : "text-foreground hover:text-primary hover:bg-primary/5"
-                  }`}
+                  className={`block px-3 py-2.5 text-sm font-medium rounded-md font-devanagari transition-colors ${location.pathname === item.href
+                    ? "text-primary bg-primary/10"
+                    : "text-foreground hover:text-primary hover:bg-primary/5"
+                    }`}
                   onClick={() => setMobileOpen(false)}
                 >
                   {item.label}

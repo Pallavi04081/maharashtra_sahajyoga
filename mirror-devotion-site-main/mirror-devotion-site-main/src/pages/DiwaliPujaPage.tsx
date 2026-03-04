@@ -4,13 +4,13 @@ import { Calendar, MapPin, Flame, Sparkles } from "lucide-react";
 const DiwaliPujaPage = () => {
   return (
     <Layout>
-      {/* Shri Mataji hero image (similar to home page) */}
+      {/* Shri Mahalakshmi Puja hero cover */}
       <section className="relative w-full overflow-hidden">
-        <div className="relative h-[45vh] md:h-[60vh] lg:h-[70vh] w-full">
+        <div className="relative h-[55vh] md:h-[60vh] lg:h-[70vh] w-full">
           <img
-            src="/images/banner-hero.jpg"
-            alt="श्री माताजी निर्मला देवी"
-            className="absolute inset-0 w-full h-full object-cover"
+            src="/images/mahalakshmipuja_1984_kolhapur.jpg"
+            alt="श्री महालक्ष्मी पूजा १९८४ कोल्हापूर"
+            className="absolute inset-0 w-full h-full object-contain md:object-cover lg:object-content bg-black"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent mix-blend-multiply" />
           <div className="absolute inset-0 bg-gradient-to-r from-amber-900/70 via-transparent to-transparent" />

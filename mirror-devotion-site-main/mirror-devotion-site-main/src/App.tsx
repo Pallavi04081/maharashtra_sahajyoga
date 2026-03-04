@@ -13,6 +13,7 @@ import MaharashtraSahajDarshanPage from "./pages/MaharashtraSahajDarshanPage";
 import DownloadPage from "./pages/DownloadPage";
 import AgamiKaryakramPage from "./pages/AgamiKaryakramPage";
 import NsysMaharashtraPage from "./pages/NsysMaharashtraPage";
+import MaharashtraSahajyogaPage from "./pages/MaharashtraSahajyogaPage";
 import MahitiPatrakPage from "./pages/MahitiPatrakPage";
 import ChaitanyarathPage from "./pages/ChaitanyarathPage";
 
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/diwali-puja" element={<DiwaliPujaPage />} />
           <Route path="/agami-karyakram" element={<AgamiKaryakramPage />} />
           <Route path="/nsys-maharashtra" element={<NsysMaharashtraPage />} />
+          <Route path="/maharashtra-sahajyoga" element={<MaharashtraSahajyogaPage />} />
           <Route path="/chaitanyarath" element={<ChaitanyarathPage />} />
           <Route path="/maharashtra-sahaj-darshan" element={<MaharashtraSahajDarshanPage />} />
           <Route path="/download" element={<DownloadPage />} />

@@ -109,7 +109,7 @@ const RouteTimelineItem = ({ stop, index, isLast }: { stop: RouteStop; index: nu
   </div>
 );
 
-const COVER_IMAGE = "/images/pracharprasar";
+const COVER_IMAGE = "/images/large_webp_IMG0006a.jpeg";
 
 const ChaitanyarathPage = () => {
   return (

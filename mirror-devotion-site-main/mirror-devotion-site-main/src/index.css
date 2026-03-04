@@ -94,12 +94,22 @@
     @apply border-border;
   }
 
+  html {
+    /* Reserve space for scrollbar so dropdown/open content doesn't cause layout shift (shaking) */
+    scrollbar-gutter: stable;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
   }
 }
@@ -127,6 +137,7 @@
   .card-hover {
     @apply transition-all duration-300;
   }
+
   .card-hover:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 40px hsl(25 85% 48% / 0.12);
