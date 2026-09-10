@@ -1,4 +1,4 @@
-import { Facebook, Youtube, ArrowUp, Heart } from "lucide-react";
+import { Facebook, Youtube, ArrowUp, Heart, Mail, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -9,23 +9,43 @@ const Footer = () => {
       {/* Top decorative bar */}
       <div className="h-1 gradient-primary" />
 
-      <div className="max-w-7xl mx-auto px-4 lg:px-6 py-12">
-        <div className="grid md:grid-cols-3 gap-10">
+      <div className="max-w-7xl mx-auto px-4 lg:px-6 py-14">
+        <div className="grid md:grid-cols-4 gap-10">
           {/* Brand */}
-          <div>
+          <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-4">
               <img
                 src="/images/sahajyoga_meditation_logo.jpg"
                 alt="Sahajayoga Meditation Logo"
-                className="h-10 w-10 rounded-full bg-footer-foreground/5 object-contain"
+                className="h-11 w-11 rounded-full bg-footer-foreground/5 object-contain"
               />
               <span className="font-devanagari font-bold text-lg text-footer-foreground">
-                महाराष्ट्र सहजयोग
+                महाराष्ट्र राज्य सहजयोग
               </span>
             </div>
-            <p className="text-sm text-footer-foreground/70 leading-relaxed">
+            <p className="text-sm text-footer-foreground/70 leading-relaxed max-w-sm">
               सहज योगाच्या प्रणेत्या श्रीमाताजी निर्मला देवी यांनी स्थापन केलेला ध्यान मार्ग.
             </p>
+            <div className="flex items-center gap-3 mt-5">
+              <a
+                href="https://www.facebook.com/maharashtrasahajayoga"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="flex items-center justify-center w-9 h-9 rounded-full bg-footer-foreground/10 hover:bg-primary hover:text-primary-foreground transition-all"
+              >
+                <Facebook className="h-4 w-4" />
+              </a>
+              <a
+                href="https://www.youtube.com/@MaharashtraSahajayoga"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="flex items-center justify-center w-9 h-9 rounded-full bg-footer-foreground/10 hover:bg-primary hover:text-primary-foreground transition-all"
+              >
+                <Youtube className="h-4 w-4" />
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -33,10 +53,11 @@ const Footer = () => {
             <h4 className="font-semibold text-footer-foreground mb-4 text-sm uppercase tracking-wider">
               Quick Links
             </h4>
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {[
                 { label: "मुख्यपृष्ठ", href: "/" },
-                { label: "संपर्क", href: "/contact" },
+                { label: "आगामी कार्यक्रम", href: "/agami-karyakram" },
+                { label: "समिती", href: "/samiti/state" },
                 { label: "Download", href: "/download" },
                 { label: "माहिती पत्रक", href: "/newsletter" },
               ].map((link) => (
@@ -51,27 +72,25 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Social */}
+          {/* Contact */}
           <div>
             <h4 className="font-semibold text-footer-foreground mb-4 text-sm uppercase tracking-wider">
-              Follow Us
+              संपर्क
             </h4>
-            <div className="flex items-center gap-3">
-              <a
-                href="https://www.facebook.com/maharashtrasahajayoga"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center w-10 h-10 rounded-full bg-footer-foreground/10 hover:bg-primary/20 hover:text-primary transition-all"
+            <div className="space-y-3 text-sm text-footer-foreground/70">
+              <Link
+                to="/contact"
+                className="flex items-center gap-2.5 hover:text-primary transition-colors"
               >
-                <Facebook className="h-4 w-4" />
-              </a>
+                <Mail className="h-4 w-4 shrink-0 text-primary" />
+                संपर्क साधा
+              </Link>
               <a
-                href="https://www.youtube.com/@MaharashtraSahajayoga"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center w-10 h-10 rounded-full bg-footer-foreground/10 hover:bg-primary/20 hover:text-primary transition-all"
+                href="tel:18002700800"
+                className="flex items-center gap-2.5 hover:text-primary transition-colors"
               >
-                <Youtube className="h-4 w-4" />
+                <Phone className="h-4 w-4 shrink-0 text-primary" />
+                1800 2700 800
               </a>
             </div>
           </div>

@@ -36,6 +36,7 @@ const App = () => (
           <Route path="/maharashtra-sahaj-darshan" element={<MaharashtraSahajDarshanPage />} />
           <Route path="/download" element={<DownloadPage />} />
           <Route path="/newsletter" element={<MahitiPatrakPage />} />
+          <Route path="/nirmal-narishakti" element={<GenericPage />} />
           <Route path="/donations" element={<GenericPage />} />
           <Route path="/samiti/state" element={<StateSamitiPage />} />
           <Route path="/samiti/division" element={<GenericPage />} />

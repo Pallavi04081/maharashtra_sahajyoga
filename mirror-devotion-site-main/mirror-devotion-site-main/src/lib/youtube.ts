@@ -128,30 +128,48 @@ async function getLatestVideosDetails(
 ): Promise<LatestVideo[]> {
   if (videoIds.length === 0) return [];
   const idParam = videoIds.join(",");
-  const url = `${YOUTUBE_API_BASE}/videos?part=snippet&id=${idParam}&key=${apiKey}`;
+  const url = `${YOUTUBE_API_BASE}/videos?part=snippet,liveStreamingDetails&id=${idParam}&key=${apiKey}`;
   const res = await fetch(url);
   if (!res.ok) return [];
   const data = await res.json();
   const items = data?.items ?? [];
-  return items.map(
-    (v: {
-      id: string;
-      snippet?: {
-        title?: string;
-        publishedAt?: string;
-        thumbnails?: { medium?: { url?: string }; high?: { url?: string } };
-      };
-    }) => ({
-      id: v.id,
-      title: v.snippet?.title ?? "Video",
-      thumbnail:
-        v.snippet?.thumbnails?.high?.url ??
-        v.snippet?.thumbnails?.medium?.url ??
-        "",
-      publishedAt: v.snippet?.publishedAt ?? "",
-      url: `https://www.youtube.com/watch?v=${v.id}`,
-    })
-  );
+  const now = Date.now();
+  return items
+    .filter(
+      (v: {
+        snippet?: { liveBroadcastContent?: string; publishedAt?: string };
+        liveStreamingDetails?: { actualEndTime?: string };
+      }) => {
+        // Exclude anything still live or scheduled for the future (premieres, upcoming/live streams).
+        const broadcastState = v.snippet?.liveBroadcastContent;
+        if (broadcastState && broadcastState !== "none") return false;
+        // A past live stream must have actually ended.
+        if (v.liveStreamingDetails && !v.liveStreamingDetails.actualEndTime) return false;
+        // Safety net against any video whose publish time is still in the future.
+        const publishedAt = v.snippet?.publishedAt;
+        if (publishedAt && new Date(publishedAt).getTime() > now) return false;
+        return true;
+      }
+    )
+    .map(
+      (v: {
+        id: string;
+        snippet?: {
+          title?: string;
+          publishedAt?: string;
+          thumbnails?: { medium?: { url?: string }; high?: { url?: string } };
+        };
+      }) => ({
+        id: v.id,
+        title: v.snippet?.title ?? "Video",
+        thumbnail:
+          v.snippet?.thumbnails?.high?.url ??
+          v.snippet?.thumbnails?.medium?.url ??
+          "",
+        publishedAt: v.snippet?.publishedAt ?? "",
+        url: `https://www.youtube.com/watch?v=${v.id}`,
+      })
+    );
 }
 
 /**
@@ -172,7 +190,11 @@ export async function fetchLatestVideosForChannel(
       return { status: "error", message: "Channel not found or API key invalid." };
     }
 
-    const videoIds = await searchLatestVideoIds(apiKey, channelId, maxResults);
+    // Fetch a larger buffer than requested since upcoming/live/premiere videos
+    // get filtered out afterwards — without this, a channel with several
+    // scheduled-but-not-yet-aired uploads could return fewer than maxResults.
+    const searchBuffer = Math.min(maxResults * 3, 50);
+    const videoIds = await searchLatestVideoIds(apiKey, channelId, searchBuffer);
     const videos =
       videoIds.length > 0
         ? (await getLatestVideosDetails(apiKey, videoIds)).slice(0, maxResults)

@@ -1,8 +1,9 @@
 import { Sparkles, Activity, SunMedium, Quote } from "lucide-react";
 
 const MaharashtraOverviewSection = () => (
-  <section className="py-20 gradient-section">
-    <div className="max-w-6xl mx-auto px-4 lg:px-6">
+  <section className="relative py-20 gradient-section overflow-hidden">
+    <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-gradient-to-tr from-primary/10 via-orange-300/10 to-transparent blur-3xl pointer-events-none" />
+    <div className="max-w-6xl mx-auto px-4 lg:px-6 relative">
       <div className="space-y-10 md:space-y-12">
         <div className="max-w-3xl">
           <div className="section-divider mb-4" />

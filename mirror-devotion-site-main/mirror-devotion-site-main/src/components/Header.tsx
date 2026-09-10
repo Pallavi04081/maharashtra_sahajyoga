@@ -5,8 +5,8 @@ import { Menu, X, ChevronDown } from "lucide-react";
 const navItems = [
   { label: "दिवाळी पूजा", href: "/diwali-puja" },
   { label: "आगामी कार्यक्रम", href: "/agami-karyakram" },
-  { label: "NSYS Maharashtra", href: "/nsys-maharashtra" },
-  { label: "Maharashtra Sahajyoga", href: "/maharashtra-sahajyoga" },
+  { label: "चैतन्यरथ", href: "/chaitanyarath" },
+  { label: "निर्मल नारीशक्ती", href: "/nirmal-narishakti" },
   {
     label: "समिती",
     href: "#",
@@ -15,10 +15,23 @@ const navItems = [
       { label: "विभागीय समिती", href: "/samiti/division" },
     ],
   },
-  { label: "चैतन्यरथ", href: "/chaitanyarath" },
-  { label: "महाराष्ट्र सहज दर्शन", href: "/maharashtra-sahaj-darshan" },
-  { label: "Download", href: "/download" },
-  { label: "माहिती पत्रक", href: "/newsletter" },
+  {
+    label: "चॅनेल्स",
+    href: "#",
+    children: [
+      { label: "NSYS Maharashtra", href: "/nsys-maharashtra" },
+      { label: "Maharashtra Sahajyoga", href: "/maharashtra-sahajyoga" },
+      { label: "महाराष्ट्र सहज दर्शन", href: "/maharashtra-sahaj-darshan" },
+    ],
+  },
+  {
+    label: "संसाधने",
+    href: "#",
+    children: [
+      { label: "Download", href: "/download" },
+      { label: "माहिती पत्रक", href: "/newsletter" },
+    ],
+  },
   { label: "संपर्क", href: "/contact" },
   {
     label: "Donations",
@@ -29,7 +42,8 @@ const navItems = [
 
 const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
@@ -41,15 +55,15 @@ const Header = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-all duration-300 ${scrolled
-        ? "bg-card/95 backdrop-blur-md border-border/80 shadow-md"
-        : "bg-card/98 border-border/60"
+      className={`sticky top-0 z-50 transition-all duration-300 ${scrolled
+        ? "bg-card/95 backdrop-blur-md shadow-md border-b border-border/80"
+        : "bg-card border-b border-border/50"
         }`}
     >
-      <div className="mx-auto px-2 lg:px-4 flex items-center justify-between h-[64px]">
+      <div className="mx-auto max-w-[1600px] px-3 lg:px-6 flex items-center justify-between gap-3 h-[68px]">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 shrink-0 group">
-          <div className="h-11 w-11 rounded-2xl overflow-hidden border border-primary/20 bg-white group-hover:border-primary/50 transition-colors shadow-sm">
+        <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+          <div className="h-10 w-10 lg:h-11 lg:w-11 rounded-2xl overflow-hidden border border-primary/20 bg-white group-hover:border-primary/50 transition-colors shadow-sm">
             <img
               src="/images/sahajyoga_meditation_logo.jpg"
               alt="Sahajyoga Meditation Logo"
@@ -67,36 +81,52 @@ const Header = () => {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden xl:flex items-center gap-1 whitespace-nowrap">
+        <nav className="hidden xl:flex items-center gap-0.5">
           {navItems.map((item) => {
             const isActive =
               item.href !== "#" &&
               !item.external &&
               location.pathname === item.href;
+            const isGroupActive =
+              item.children?.some((c) => location.pathname === c.href) ?? false;
+            const isDonations = item.label === "Donations";
 
             if (item.children) {
+              const isOpen = openDropdown === item.label;
               return (
                 <div
                   key={item.label}
                   className="relative"
-                  onMouseEnter={() => setDropdownOpen(true)}
-                  onMouseLeave={() => setDropdownOpen(false)}
+                  onMouseEnter={() => setOpenDropdown(item.label)}
+                  onMouseLeave={() => setOpenDropdown(null)}
                 >
-                  <button className="flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium text-foreground/90 hover:text-primary transition-colors font-devanagari rounded-full hover:bg-primary/5 whitespace-nowrap">
+                  <button
+                    className={`flex items-center gap-1 px-2.5 py-2 text-[13px] font-medium transition-colors font-devanagari rounded-full whitespace-nowrap ${isGroupActive
+                      ? "text-primary bg-primary/10"
+                      : "text-foreground/80 hover:text-primary hover:bg-primary/5"
+                      }`}
+                  >
                     {item.label}
-                    <ChevronDown className="h-3 w-3" />
+                    <ChevronDown
+                      className={`h-3 w-3 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                    />
                   </button>
-                  {dropdownOpen && (
-                    <div className="absolute top-full left-0 mt-1 bg-card shadow-xl rounded-xl border border-border py-2 min-w-[220px] animate-fade-in">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.label}
-                          to={child.href}
-                          className="block px-4 py-2.5 text-sm text-foreground/90 hover:bg-primary/5 hover:text-primary font-devanagari transition-colors"
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
+                  {isOpen && (
+                    <div className="absolute top-full left-0 pt-2 animate-fade-in">
+                      <div className="bg-card shadow-xl rounded-xl border border-border py-2 min-w-[220px]">
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.label}
+                            to={child.href}
+                            className={`block px-4 py-2.5 text-sm font-devanagari transition-colors ${location.pathname === child.href
+                              ? "text-primary bg-primary/5"
+                              : "text-foreground/90 hover:bg-primary/5 hover:text-primary"
+                              }`}
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
@@ -110,7 +140,10 @@ const Header = () => {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 text-[13px] font-medium transition-all font-devanagari rounded-full whitespace-nowrap text-foreground/80 hover:text-primary hover:bg-primary/5"
+                  className={`ml-1.5 px-4 py-2 text-[13px] font-semibold transition-all font-devanagari rounded-full whitespace-nowrap ${isDonations
+                    ? "gradient-primary text-primary-foreground shadow-sm hover:shadow-md hover:-translate-y-px"
+                    : "text-foreground/80 hover:text-primary hover:bg-primary/5"
+                    }`}
                 >
                   {item.label}
                 </a>
@@ -121,8 +154,8 @@ const Header = () => {
               <Link
                 key={item.label}
                 to={item.href}
-                className={`px-3 py-1.5 text-[13px] font-medium transition-all font-devanagari rounded-full whitespace-nowrap ${isActive
-                  ? "text-primary bg-primary/10 shadow-sm"
+                className={`px-2.5 py-2 text-[13px] font-medium transition-all font-devanagari rounded-full whitespace-nowrap ${isActive
+                  ? "text-primary bg-primary/10"
                   : "text-foreground/80 hover:text-primary hover:bg-primary/5"
                   }`}
               >
@@ -132,18 +165,11 @@ const Header = () => {
           })}
         </nav>
 
-        {/* Quick Donation Button */}
-        <a
-          href="#"
-          className="hidden xl:inline-flex items-center px-3.5 py-1.5 rounded-full border border-primary/40 bg-gradient-to-r from-primary to-amber-400 text-primary-foreground text-[12px] font-semibold shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all duration-200 whitespace-nowrap"
-        >
-          QUICK Donation
-        </a>
-
         {/* Mobile toggle */}
         <button
-          className="xl:hidden p-2 text-foreground hover:text-primary transition-colors"
+          className="xl:hidden p-2 -mr-2 text-foreground hover:text-primary transition-colors shrink-0"
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle menu"
         >
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
@@ -151,37 +177,63 @@ const Header = () => {
 
       {/* Mobile Nav */}
       {mobileOpen && (
-        <div className="xl:hidden border-t border-border bg-card animate-fade-in">
-          <nav className="flex flex-col px-4 py-4 gap-1">
-            {navItems.map((item) =>
-              item.children ? (
-                <div key={item.label}>
-                  <span className="block px-3 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider font-devanagari">
-                    {item.label}
-                  </span>
-                  {item.children.map((child) => (
-                    <Link
-                      key={child.label}
-                      to={child.href}
-                      className="block px-6 py-2.5 text-sm text-foreground hover:text-primary hover:bg-primary/5 rounded-md font-devanagari transition-colors"
-                      onClick={() => setMobileOpen(false)}
+        <div className="xl:hidden border-t border-border bg-card animate-fade-in max-h-[calc(100vh-68px)] overflow-y-auto">
+          <nav className="flex flex-col px-3 py-3 gap-0.5">
+            {navItems.map((item) => {
+              const isDonations = item.label === "Donations";
+
+              if (item.children) {
+                const isExpanded = mobileExpanded === item.label;
+                return (
+                  <div key={item.label}>
+                    <button
+                      className="flex w-full items-center justify-between px-3 py-2.5 text-sm font-semibold text-foreground/90 rounded-md font-devanagari"
+                      onClick={() =>
+                        setMobileExpanded(isExpanded ? null : item.label)
+                      }
                     >
-                      {child.label}
-                    </Link>
-                  ))}
-                </div>
-              ) : item.external ? (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block px-3 py-2.5 text-sm font-medium rounded-md font-devanagari transition-colors text-foreground hover:text-primary hover:bg-primary/5"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {item.label}
-                </a>
-              ) : (
+                      {item.label}
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform ${isExpanded ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    {isExpanded && (
+                      <div className="pb-1">
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.label}
+                            to={child.href}
+                            className="block px-6 py-2.5 text-sm text-foreground hover:text-primary hover:bg-primary/5 rounded-md font-devanagari transition-colors"
+                            onClick={() => setMobileOpen(false)}
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              if (item.external) {
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`block px-3 py-2.5 text-sm font-semibold rounded-md font-devanagari transition-colors ${isDonations
+                      ? "gradient-primary text-primary-foreground text-center mt-2"
+                      : "text-foreground hover:text-primary hover:bg-primary/5"
+                      }`}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                );
+              }
+
+              return (
                 <Link
                   key={item.label}
                   to={item.href}
@@ -193,14 +245,8 @@ const Header = () => {
                 >
                   {item.label}
                 </Link>
-              )
-            )}
-            <a
-              href="#"
-              className="mt-3 text-center px-6 py-3 gradient-primary text-primary-foreground rounded-full text-sm font-semibold"
-            >
-              QUICK Donation
-            </a>
+              );
+            })}
           </nav>
         </div>
       )}

@@ -151,12 +151,35 @@ const ChaitanyarathPage = () => {
 
       {/* Content below hero */}
       <section className="py-12 md:py-16 bg-gradient-to-b from-orange-50/70 via-background to-background">
-        <div className="max-w-3xl mx-auto px-4 lg:px-6 space-y-8">
+        <div className="max-w-3xl mx-auto px-2 lg:px-4 space-y-8">
           {/* Intro */}
           <div className="text-center space-y-2">
             <p className="text-sm md:text-base text-muted-foreground font-devanagari">
               जय श्री माताजी,
             </p>
+          </div>
+
+          {/* Journey stats */}
+          <div className="grid grid-cols-3 gap-3 md:gap-4 rounded-2xl border border-border bg-card/90 backdrop-blur-md shadow-lg px-4 py-5 md:px-6 md:py-6">
+            {[
+              { value: allRoutes.length, label: "विभागीय मार्ग" },
+              {
+                value: allRoutes.reduce((sum, r) => sum + r.stops.length, 0),
+                label: "जिल्हे",
+              },
+              {
+                value: allRoutes.reduce(
+                  (sum, r) => sum + r.stops.reduce((s, stop) => s + stop.days, 0),
+                  0
+                ),
+                label: "एकूण दिवस",
+              },
+            ].map((stat) => (
+              <div key={stat.label} className="text-center">
+                <p className="text-2xl md:text-3xl font-bold text-gradient font-devanagari">{stat.value}</p>
+                <p className="text-[11px] md:text-xs text-muted-foreground font-devanagari mt-0.5">{stat.label}</p>
+              </div>
+            ))}
           </div>
 
           {/* Route sections — collapsible timeline */}

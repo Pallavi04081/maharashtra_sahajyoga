@@ -40,7 +40,7 @@ const DiwaliPujaPage = () => {
 
       {/* Content below hero image */}
       <section className="py-12 md:py-16 bg-gradient-to-b from-orange-50/70 via-background to-background">
-        <div className="max-w-6xl mx-auto px-4 lg:px-6 space-y-12">
+        <div className="max-w-6xl mx-auto px-2 lg:px-4 space-y-12">
           {/* Event highlight cards */}
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="rounded-3xl border border-border bg-card/90 backdrop-blur-md shadow-xl p-6 md:p-8 flex flex-col gap-4">

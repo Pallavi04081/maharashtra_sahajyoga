@@ -1,8 +1,9 @@
 import { MapPin, Search } from "lucide-react";
 
 const CenterFinderSection = () => (
-  <section className="py-20 bg-background">
-    <div className="max-w-6xl mx-auto px-4 lg:px-6">
+  <section id="centers" className="relative py-20 bg-background overflow-hidden scroll-mt-20">
+    <div className="absolute top-1/2 -right-24 -translate-y-1/2 w-80 h-80 bg-gradient-to-br from-secondary/10 via-primary/10 to-transparent blur-3xl pointer-events-none" />
+    <div className="max-w-6xl mx-auto px-4 lg:px-6 relative">
       <div className="text-center mb-10">
         <div className="section-divider mx-auto mb-4" />
         <h2 className="text-2xl font-semibold text-foreground mb-2">

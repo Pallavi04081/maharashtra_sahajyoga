@@ -1,6 +1,13 @@
+const facts = [
+  { value: "१९२३", label: "जन्म · छिंदवाडा" },
+  { value: "५ मे १९७०", label: "सहस्त्रार उघडले" },
+  { value: "२०११", label: "महानिर्वाण" },
+];
+
 const AboutSection = () => (
-  <section id="about" className="py-20 bg-background">
-    <div className="max-w-6xl mx-auto px-4 lg:px-6">
+  <section id="about" className="relative py-20 bg-background overflow-hidden scroll-mt-20">
+    <div className="absolute -top-16 -left-16 w-72 h-72 bg-gradient-to-br from-primary/10 via-amber-300/10 to-transparent blur-3xl pointer-events-none" />
+    <div className="max-w-6xl mx-auto px-4 lg:px-6 relative">
       <div className="flex flex-col lg:flex-row items-center gap-12">
         {/* Image side */}
         <div className="lg:w-2/5 flex justify-center">
@@ -29,6 +36,18 @@ const AboutSection = () => (
           <h3 className="text-xl font-semibold font-devanagari text-gradient mb-6">
             सहजयोग
           </h3>
+
+          <div className="grid grid-cols-3 gap-3 mb-6">
+            {facts.map((fact) => (
+              <div
+                key={fact.label}
+                className="rounded-xl border border-border bg-card/80 px-3 py-3 text-center card-hover"
+              >
+                <p className="font-devanagari font-bold text-primary text-sm md:text-base">{fact.value}</p>
+                <p className="font-devanagari text-[11px] md:text-xs text-muted-foreground mt-0.5">{fact.label}</p>
+              </div>
+            ))}
+          </div>
 
           <div className="space-y-4">
             <p className="text-muted-foreground leading-relaxed font-devanagari text-sm">
