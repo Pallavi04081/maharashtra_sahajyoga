@@ -11,7 +11,6 @@ const pageTitles: Record<string, string> = {
   "/donations": "Donations",
   "/samiti/state": "राज्य समिती",
   "/samiti/division": "विभागीय समिती",
-  "/nirmal-narishakti": "निर्मल नारीशक्ती",
 };
 
 const GenericPage = () => {

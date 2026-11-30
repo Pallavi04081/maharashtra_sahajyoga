@@ -16,6 +16,7 @@ import NsysMaharashtraPage from "./pages/NsysMaharashtraPage";
 import MaharashtraSahajyogaPage from "./pages/MaharashtraSahajyogaPage";
 import MahitiPatrakPage from "./pages/MahitiPatrakPage";
 import ChaitanyarathPage from "./pages/ChaitanyarathPage";
+import NirmalNarishaktiPage from "./pages/NirmalNarishaktiPage";
 
 const queryClient = new QueryClient();
 
@@ -36,7 +37,7 @@ const App = () => (
           <Route path="/maharashtra-sahaj-darshan" element={<MaharashtraSahajDarshanPage />} />
           <Route path="/download" element={<DownloadPage />} />
           <Route path="/newsletter" element={<MahitiPatrakPage />} />
-          <Route path="/nirmal-narishakti" element={<GenericPage />} />
+          <Route path="/nirmal-narishakti" element={<NirmalNarishaktiPage />} />
           <Route path="/donations" element={<GenericPage />} />
           <Route path="/samiti/state" element={<StateSamitiPage />} />
           <Route path="/samiti/division" element={<GenericPage />} />
